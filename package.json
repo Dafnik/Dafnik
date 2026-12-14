@@ -2,6 +2,7 @@
   "name": "dafnik",
   "type": "module",
   "version": "0.0.1",
+  "packageManager": "pnpm@12.29.0",
   "scripts": {
     "start": "astro dev",
     "build": "astro build",
