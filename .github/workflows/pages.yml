@@ -1,0 +1,45 @@
+name: pages
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    types: [opened, synchronize, reopened]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write # CI identity token for forge-pages
+  pull-requests: write # sticky preview comment
+
+concurrency:
+  group: pages-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    name: Deploy site
+    # Fork PRs get no CI identity token, so they can't deploy a preview.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    environment:
+      name: ${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || 'production' }}
+      url: ${{ steps.pages.outputs.url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: setup node and pnpm
+        uses: dafnik/setup-node-pnpm@v5
+        with:
+          install: true
+
+      - name: build site
+        run: pnpm build
+
+      - name: deploy to forge-pages
+        id: pages
+        uses: forge-pages/action@v0
+        with:
+          server: https://pages.dafnik.dev
+          dir: ./dist/
