@@ -29,13 +29,13 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: setup node and pnpm
-        uses: dafnik/setup-node-pnpm@v5
+      - name: setup Vite+
+        uses: voidzero-dev/setup-vp@v1.23.0
         with:
-          install: true
+          cache: true
 
       - name: build site
-        run: pnpm exec vp run build
+        run: vp run build
 
       - name: deploy to forge-pages
         id: pages
