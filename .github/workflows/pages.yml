@@ -35,7 +35,7 @@ jobs:
           install: true
 
       - name: build site
-        run: pnpm build
+        run: pnpm exec vp run build
 
       - name: deploy to forge-pages
         id: pages
