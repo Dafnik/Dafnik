@@ -24,6 +24,7 @@
     ":pinVersions",
     "security:minimumReleaseAgeNpm",
     ":preserveSemverRanges",
-    ":rebaseStalePrs"
+    ":rebaseStalePrs",
+    "group:vitePlus"
   ]
 }
