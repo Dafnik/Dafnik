@@ -3,7 +3,7 @@
 
 # Applied on production deploys only. Serves once DNS is verified
 # (TXT _forge-pages.dafnik.me + A/AAAA records pointing at the forge-pages server).
-domain: dafnik.me
+domains: [dafnik.me, www.dafnik.me, dafnik.dev, www.dafnik.dev]
 
 headers:
   # Astro emits content-hashed assets into /_astro/.
