@@ -57,44 +57,40 @@ const projectGroups = [
       aria-label="Elsewhere on the web">
       <span class="font-mono text-[0.8rem] tracking-[0.04em] text-[var(--muted)]">// find me</span>
       <div class="flex flex-wrap gap-x-6 gap-y-4">
-        {
-          socialLinks.map((link) => (
-            <a
-              class="relative inline-flex items-center gap-2 font-mono text-sm text-[var(--paper)] after:pointer-events-none after:absolute after:bottom-[-4px] after:left-1/2 after:h-0 after:w-[calc(100%+12px)] after:-translate-x-1/2 after:bg-white after:mix-blend-exclusion after:transition-all after:duration-[180ms] after:ease-[cubic-bezier(0.445,0.05,0.55,0.95)] after:will-change-[height] hover:after:h-[calc(100%+8px)]"
-              href={link.href}
-              target={link.internal ? undefined : '_blank'}
-              rel={
-                link.internal ? undefined : link.label === 'mastodon' ? 'me noopener' : 'noopener'
-              }>
-              <span>{link.label}</span>
-              <Icon class="size-4" name={link.icon} aria-hidden="true" />
-            </a>
-          ))
-        }
+        {socialLinks.map((link) => (
+          <a
+            class="relative inline-flex items-center gap-2 font-mono text-sm text-[var(--paper)] after:pointer-events-none after:absolute after:bottom-[-4px] after:left-1/2 after:h-0 after:w-[calc(100%+12px)] after:-translate-x-1/2 after:bg-white after:mix-blend-exclusion after:transition-all after:duration-[180ms] after:ease-[cubic-bezier(0.445,0.05,0.55,0.95)] after:will-change-[height] hover:after:h-[calc(100%+8px)]"
+            href={link.href}
+            target={link.internal ? undefined : '_blank'}
+            rel={
+              link.internal ? undefined : link.label === 'mastodon' ? 'me noopener' : 'noopener'
+            }>
+            <span>{link.label}</span>
+            <Icon class="size-4" name={link.icon} aria-hidden="true" />
+          </a>
+        ))}
       </div>
     </nav>
 
     <section class="grid gap-x-16 gap-y-14 md:grid-cols-2" aria-label="Projects and links">
-      {
-        projectGroups.map((group, index) => (
-          <section class="pt-5">
-            <h2 class="text-2xl tracking-[-0.04em] sm:text-3xl">{group.title}</h2>
-            <ol class="ms-8 mt-7 [list-style-type:cjk-ideographic] space-y-2.5 font-mono">
-              {group.items.map((item) => (
-                <li>
-                  <a
-                    class="relative inline-block max-w-full text-base break-words text-[var(--paper)] after:pointer-events-none after:absolute after:bottom-[-4px] after:left-1/2 after:h-0 after:w-[calc(100%+12px)] after:-translate-x-1/2 after:bg-white after:mix-blend-exclusion after:transition-all after:duration-[180ms] after:ease-[cubic-bezier(0.445,0.05,0.55,0.95)] after:will-change-[height] hover:after:h-[calc(100%+8px)]"
-                    href={item.href}
-                    target={item.internal ? undefined : '_blank'}
-                    rel={item.internal ? undefined : 'noopener'}>
-                    {item.label}
-                  </a>
-                </li>
-              ))}
-            </ol>
-          </section>
-        ))
-      }
+      {projectGroups.map((group, index) => (
+        <section class="pt-5">
+          <h2 class="text-2xl tracking-[-0.04em] sm:text-3xl">{group.title}</h2>
+          <ol class="ms-8 mt-7 [list-style-type:cjk-ideographic] space-y-2.5 font-mono">
+            {group.items.map((item) => (
+              <li>
+                <a
+                  class="relative inline-block max-w-full text-base break-words text-[var(--paper)] after:pointer-events-none after:absolute after:bottom-[-4px] after:left-1/2 after:h-0 after:w-[calc(100%+12px)] after:-translate-x-1/2 after:bg-white after:mix-blend-exclusion after:transition-all after:duration-[180ms] after:ease-[cubic-bezier(0.445,0.05,0.55,0.95)] after:will-change-[height] hover:after:h-[calc(100%+8px)]"
+                  href={item.href}
+                  target={item.internal ? undefined : '_blank'}
+                  rel={item.internal ? undefined : 'noopener'}>
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ol>
+        </section>
+      ))}
     </section>
   </main>
 </BaseLayout>
